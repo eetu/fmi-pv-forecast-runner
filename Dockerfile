@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM python:3.14-slim AS builder
+FROM python:3.15-slim AS builder
 
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
 
@@ -17,7 +17,7 @@ RUN find /app/.venv -type d -name __pycache__ -prune -exec rm -rf {} + \
     && find /app/.venv -type d -name test -prune -exec rm -rf {} + \
     && find /app/.venv -name '*.pyc' -delete
 
-FROM python:3.14-slim AS runtime
+FROM python:3.15-slim AS runtime
 
 WORKDIR /app
 
